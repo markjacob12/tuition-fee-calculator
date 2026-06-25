@@ -150,7 +150,6 @@ const AddFee = ({ setAcademicInfo, setAdditionalFeesTotal }: Props) => {
   };
 
   return (
-    // BINAGO: Ginawang max-w-full sa mobile at max-w-4xl sa malalaking screen para swabe ang spacing
     <div className="w-full max-w-4xl mx-auto p-4 sm:p-6 bg-white rounded-2xl shadow-sm border border-gray-100 font-sans">
       {/* ======= HEADER SECTION ======= */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-gray-100 pb-4 mb-6">
@@ -351,7 +350,6 @@ const AddFee = ({ setAcademicInfo, setAdditionalFeesTotal }: Props) => {
                       )}
                     </div>
 
-                    {/* BINAGO: Ginawang dynamic ang width (`w-28 xs:w-36 sm:w-44`) para sumunod sa screen size */}
                     <div className="relative w-28 sm:w-44 shrink-0">
                       <span className="absolute left-2 sm:left-3 top-1/2 -translate-y-1/2 text-xs text-gray-400">
                         ₱
@@ -386,7 +384,7 @@ const AddFee = ({ setAcademicInfo, setAdditionalFeesTotal }: Props) => {
         </div>
 
         {/* ======= FOOTER BUTTONS ======= */}
-        {/* BINAGO: `flex-col` muna para magka-patong ang mahahabang button sa mobile, `md:flex-row-reverse` naman kapag malaki na ang screen */}
+
         <div className="flex flex-col md:flex-row-reverse md:items-center gap-2 mt-6 pt-4 border-t border-gray-50">
           <button
             type="submit"
