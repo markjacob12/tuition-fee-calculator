@@ -181,7 +181,6 @@ const AddFee = ({ setAcademicInfo, setAdditionalFeesTotal }: Props) => {
 
       {/* ======= MAIN FORM ======= */}
       <form onSubmit={handleSubmit}>
-        {/* BINAGO: grid-cols-1 sa mobile, md:grid-cols-2 sa desktop para hindi siksikan */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
           {/* ================= LEFT COLUMN: PRIMARY DETAILS ================= */}
           <div className="flex flex-col gap-4 w-full">
@@ -309,12 +308,10 @@ const AddFee = ({ setAcademicInfo, setAdditionalFeesTotal }: Props) => {
                 <ChevronUp className="w-4 h-4 text-[#001f3f]" />
               </div>
 
-              {/* BINAGO: Inayos ang list scrollbar space */}
               <div className="flex flex-col gap-3 max-h-72 overflow-y-auto pr-1">
                 {additionalFee.map((fee) => (
                   <div
                     key={fee.id}
-                    // BINAGO: Pinag-asawa ang gap at content layout para hindi magkabuhol sa mobile
                     className="flex items-center justify-between gap-2 sm:gap-4 group"
                   >
                     <div className="flex-1 flex items-center gap-1 sm:gap-2 min-w-0">
@@ -329,7 +326,6 @@ const AddFee = ({ setAcademicInfo, setAdditionalFeesTotal }: Props) => {
                       )}
 
                       {["1", "2"].includes(fee.id) ? (
-                        // BINAGO: Pl-6 imbes na pl-7 para mas siksik pero malinis tingnan kapag maliit ang screen
                         <span className="text-xs font-medium text-gray-600 pl-6 truncate">
                           {fee.label}
                         </span>
@@ -384,7 +380,6 @@ const AddFee = ({ setAcademicInfo, setAdditionalFeesTotal }: Props) => {
         </div>
 
         {/* ======= FOOTER BUTTONS ======= */}
-
         <div className="flex flex-col md:flex-row-reverse md:items-center gap-2 mt-6 pt-4 border-t border-gray-50">
           <button
             type="submit"

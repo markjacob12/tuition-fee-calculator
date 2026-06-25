@@ -45,7 +45,6 @@ function App() {
           path="/"
           element={<CalculationSummary academicInfo={academicInfo} />}
         />
-
         <Route
           path="/addFees"
           element={<AddFee setAcademicInfo={setAcademicInfo} />}
