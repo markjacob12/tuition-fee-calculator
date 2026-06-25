@@ -9,14 +9,13 @@ import {
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 
-// Ibinabalik sa lumang spelling para mag-match sa parent state mo
 interface AcademicDetails {
   id: number;
   course: string;
-  adcemicYear: string; // Ibinaba sa orihinal mong spelling
+  adcemicYear: string;
   yearLevel: string;
   numberUnits: number;
-  tutionFee: number; // Ibinaba sa orihinal mong spelling para mawala ang NaN
+  tutionFee: number;
   additionalFeesTotal: number;
 }
 
@@ -34,7 +33,6 @@ const CalculationSummary = ({
   const [academicInfo, setAcademicInfo] =
     useState<AcademicDetails[]>(propsAcademicInfo);
 
-  // Synchronize state pag nag-load o nag-refresh
   useEffect(() => {
     if (propsAcademicInfo && propsAcademicInfo.length > 0) {
       setAcademicInfo(propsAcademicInfo);
@@ -53,7 +51,6 @@ const CalculationSummary = ({
     }
   }, [propsAcademicInfo]);
 
-  // ====== COMPUTATIONS (Gumagamit na ulit ng tutionFee para may value) ======
   const totalTuitionFee = academicInfo.reduce(
     (sum, item) => sum + item.numberUnits * item.tutionFee,
     0,
@@ -75,14 +72,13 @@ const CalculationSummary = ({
       ? "conic-gradient(#e5e7eb 0% 100%)"
       : `conic-gradient(#001f3f 0% ${tuitionPercentage}%, #d4af37 ${tuitionPercentage}% 100%)`;
 
-  // ====== HANDLERS ======
   const handlePrint = () => {
     window.print();
   };
 
   const handleSaveToLocalStorage = () => {
     if (academicInfo.length === 0) {
-      alert("Walang data na pwedeng i-save!");
+      alert("No data to save!");
       return;
     }
 
@@ -93,19 +89,16 @@ const CalculationSummary = ({
         grandTotal: grandTotal,
       };
       localStorage.setItem("savedTuitionEstimates", JSON.stringify(dataToSave));
-      alert(
-        "Success! Naitabi nang ligtas ang iyong calculation data sa browser.",
-      );
+      alert("Success! ");
     } catch (error) {
       console.error("Local Storage Save Error:", error);
-      alert("May nagpakitang problema sa pag-save ng data.");
+      alert("Error");
     }
   };
 
   return (
     <>
       <div className="w-full max-w-6xl mx-auto px-2 sm:px-4 py-4 md:py-8 bg-gray-50 min-h-screen flex flex-col gap-4 md:gap-6 font-sans print:bg-white print:py-0 print:px-0">
-        {/* ======= HEADER SECTION ======= */}
         <header className="flex items-center justify-between w-full pb-1">
           <div className="flex items-center gap-2 sm:gap-3">
             <div className="w-9 h-9 md:w-12 md:h-12 bg-[#001f3f] text-white rounded-full flex items-center justify-center shadow-md shrink-0">
@@ -164,11 +157,8 @@ const CalculationSummary = ({
           </button>
         </header>
 
-        {/* ======= MAIN CONTENT GRID ======= */}
         <main className="grid grid-cols-1 lg:grid-cols-2 gap-4 md:gap-6 w-full items-start print:grid-cols-2 print:gap-4">
-          {/* ================= KALIWANG COLUMN ================= */}
           <div className="flex flex-col gap-4 w-full">
-            {/* 1. BLUE CARD (TOTAL ESTIMATED FEES) */}
             <div className="relative bg-[#001f3f] p-4 sm:p-5 md:p-6 rounded-2xl shadow-lg text-white overflow-hidden w-full print:shadow-none print:border print:border-gray-200">
               <div className="flex justify-between items-center relative z-10">
                 <div>
@@ -190,7 +180,6 @@ const CalculationSummary = ({
               </div>
             </div>
 
-            {/* 2. WHITE CARD: BREAKDOWN LIST */}
             <div className="bg-white p-4 sm:p-5 md:p-6 rounded-2xl shadow-sm border border-gray-100 flex flex-col w-full print:shadow-none print:p-2">
               <div className="w-full">
                 <div className="flex justify-between items-center text-[10px] sm:text-[11px] md:text-xs font-bold text-gray-400 tracking-wider pb-2 border-b border-gray-100 uppercase">
@@ -247,9 +236,7 @@ const CalculationSummary = ({
             </div>
           </div>
 
-          {/* ================= KANANG COLUMN ================= */}
           <div className="flex flex-col gap-4 w-full">
-            {/* 3. DYNAMIC PIE / DONUT CHART CARD */}
             <div className="bg-white p-4 sm:p-5 md:p-6 rounded-2xl shadow-sm border border-gray-100 flex flex-col w-full print:shadow-none print:p-2">
               <h4 className="text-xs md:text-sm font-bold text-gray-700 mb-4 tracking-wide font-montserrat">
                 Fee Distribution
@@ -322,7 +309,6 @@ const CalculationSummary = ({
               </div>
             </div>
 
-            {/* 4. NOTE CARD */}
             <div className="bg-blue-50/50 border border-blue-100 p-3 sm:p-4 rounded-xl flex gap-2 sm:gap-3 w-full print:bg-gray-50 print:border-gray-200">
               <Info className="w-4 h-4 text-blue-600 mt-0.5 shrink-0 print:text-gray-500" />
               <div className="text-[10px] sm:text-[11px] md:text-xs text-blue-800 leading-relaxed print:text-gray-600">
@@ -332,7 +318,6 @@ const CalculationSummary = ({
               </div>
             </div>
 
-            {/* 5. ACTION BUTTONS (ITINAGO SA PRINT LAYOUT) */}
             <div className="grid grid-cols-2 gap-2 sm:gap-3 w-full print:hidden">
               <button
                 type="button"
