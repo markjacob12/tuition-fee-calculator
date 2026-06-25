@@ -46,7 +46,6 @@ function App() {
           element={<CalculationSummary academicInfo={academicInfo} />}
         />
 
-        {/* Ipapasa ang tagapagbago ng state kay AddFee */}
         <Route
           path="/addFees"
           element={<AddFee setAcademicInfo={setAcademicInfo} />}
